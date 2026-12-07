@@ -24,5 +24,31 @@ public class Banco {
         return null;
     }
 
+    public String cadastrarCliente (String nome, String cpf){
+        if (buscarCliente(cpf) != null){
+            return "Já existe cliente com este CPF " + cpf + ".";
+        }
+        clientes.add(new Cliente(nome, cpf));
+        return "Cliente " + nome + " cadastrado.";
+    }
 
+    public String criarConta(String cpf, int tipo){
+        Cliente titular = buscarCliente(cpf);
+        if (titular == null){
+            return "Cliente não encontrado";
+        }
+
+        Conta nova;
+        if (tipo == 1){
+            nova = new ContaCorrente(proximoNumero, titular);
+        } else if (tipo == 2){
+            nova = new ContaPoupanca(proximoNumero, titular);
+        } else {
+            return "Tipo inválido";
+        }
+
+        contas.add(nova);
+        proximoNumero++;
+        return "Conta "+ nova.getNumConta() + " aberta para " + titular.getNome() + ".";
+    }
 }
