@@ -5,13 +5,16 @@ public class ContaPoupanca extends Conta{
     }
 
     @Override
-    public boolean sacar(double valor) {
-        if (getSaldo() > valor){
-            debitar(valor);
-            return true;
-        }
-        return false;
+    protected double tarifa(){
+        return 0;
     }
+
+    @Override
+    protected double limite(){
+        return 0;
+    }
+
+
 
     public void renderMes(){
 

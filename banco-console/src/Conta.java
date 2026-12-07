@@ -25,7 +25,24 @@ public abstract class Conta {
         return false;
     }
 
-    public abstract boolean sacar(double valor);
+    public boolean sacar(double valor){
+        if (valor <= 0){
+            return false;
+        }
+
+        double custo = valor + tarifa();
+        double saldoDepois = this.saldo - custo;
+        if (saldoDepois < -limite()){
+            return false;
+        }
+
+        this.saldo = saldoDepois;
+        return true;
+    }
+
+    protected abstract double tarifa();
+
+    protected abstract double limite();
 
     public int getNumConta() {
         return numConta;

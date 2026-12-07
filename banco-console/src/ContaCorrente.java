@@ -6,13 +6,15 @@ public class ContaCorrente extends Conta{
     }
 
     @Override
-    public boolean sacar(double valor) {
-        double valorComTarifa = valor + 1;
-        if (getSaldo() >= valorComTarifa){
-            debitar(valorComTarifa);
-            return true;
-        }
-        return false;
+    protected double tarifa(){
+        return 1;
     }
+
+    @Override
+    protected double limite(){
+        return 500;
+    }
+
+
 
 }
