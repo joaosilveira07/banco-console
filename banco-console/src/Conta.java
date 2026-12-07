@@ -11,23 +11,21 @@ public abstract class Conta {
 
     public boolean depositar(double valor){
         if (valor <= 0){
-            System.out.println("Não foi possível realizar este depósito.");
             return false;
         }
         this.saldo += valor;
         return true;
     }
 
-    protected void debitar(double valor){
+    protected boolean debitar(double valor){
         if (valor > 0){
             this.saldo -= valor;
+            return true;
         }
-        System.out.println("Não foi possível debitar esse valor da conta.");
+        return false;
     }
 
     public abstract boolean sacar(double valor);
-
-    public abstract boolean transferencia(double valor, Cliente c1, Cliente c2);
 
     public int getNumConta() {
         return numConta;

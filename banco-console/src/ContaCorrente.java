@@ -15,11 +15,4 @@ public class ContaCorrente extends Conta{
         return false;
     }
 
-    @Override
-    public boolean transferencia(double valor, Cliente c1, Cliente c2) {
-        if (valor > getSaldo()){
-            return false;
-        }
-
-    }
 }
