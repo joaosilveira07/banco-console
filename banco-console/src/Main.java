@@ -14,6 +14,26 @@ public class Main{
             System.out.println("Digite sua opção: ");
             op = sc.nextInt();
 
+            switch (op){
+                case 1:
+                    // to do
+                    break;
+                case 2:
+                    // to do
+                    break;
+                case 3:
+                    // to do
+                    break;
+                case 4:
+                    // to do
+                    break;
+                case 0:
+                    System.out.println("Saindo...");
+                    break;
+                default:
+                    System.out.println("Opção inválida, tente novamente!");
+                    break;
+            }
         } while (op != 0);
     }
 }
